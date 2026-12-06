@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Surprise Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff3e6;--gold:#f6c46b;--pink:#ff9db8;--deep:#6e000f;--ink:#3a0710}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:'Jost',system-ui,sans-serif;color:var(--cream);background-color:#7a0014;background-image:radial-gradient(120% 90% at 50% 0%,#e0102f 0%,#a30019 45%,#5e000d 100%);background-attachment:fixed;line-height:1.5}
+button{font-family:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ CREATOR ============ -->
+<div id="app">
+<style>
+.wrap{max-width:680px;margin:0 auto;padding:36px 18px 80px}
+.hero{text-align:center;margin-bottom:22px}
+.hero .eyebrow{font-size:11px;letter-spacing:.3em;color:#ffd9a0;text-transform:uppercase}
+.hero h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(46px,12vw,68px);line-height:1.05;color:#ffe6c7;margin:6px 0 8px;text-shadow:0 3px 24px rgba(0,0,0,.25)}
+.hero p{opacity:.85;max-width:480px;margin:0 auto}
+.steps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px 0 0;font-size:12px}
+.steps span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:4px 10px;border-radius:999px}
+.card{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;margin:14px 0}
+.card h2{font-family:'Playfair Display',serif;font-size:19px;color:#ffe2b8;margin-bottom:2px}
+.card .sub{font-size:13px;opacity:.75;margin-bottom:12px}
+.card .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--deep);font:600 13px 'Jost';margin-right:8px}
+label{display:block;font-size:12px;letter-spacing:.06em;margin:10px 0 4px;color:#ffd9b0}
+input[type=text],input[type=tel],textarea,select{width:100%;background:#fff4ea;color:var(--ink);border:2px solid transparent;border-radius:12px;padding:11px 13px;font:400 15px 'Jost',sans-serif}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.bls{display:grid;gap:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;cursor:pointer;font:600 13px 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:13px 22px;border-radius:999px;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.gold{background:linear-gradient(#ffe9b8,#f6c46b);color:#7a0a1d;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#ffe6c7;border:1px solid rgba(255,230,199,.5)}
+.prow{display:grid;grid-template-columns:54px 1fr 34px;gap:10px;align-items:center;margin:8px 0}
+.prow img{width:54px;height:54px;object-fit:cover;border-radius:10px;border:2px solid var(--gold)}
+.x{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:32px;height:32px;cursor:pointer}
+.hint{font-size:12px;opacity:.7;margin-top:6px}
+.msg{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(255,230,160,.16);border:1px solid rgba(255,230,160,.4);font-size:14px}
+.msg.err{background:rgba(0,0,0,.3);border-color:#ffb3b3}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#linkbox{min-height:96px;font:12px ui-monospace,Menlo,monospace;word-break:break-all}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;width:0;background:#7be0a0;transition:width .4s,background .4s}
+details{margin-top:12px;font-size:14px}
+details summary{cursor:pointer;color:#ffe2b8}
+details ol{margin:8px 0 0 20px}
+details li{margin:4px 0}
+.foot{text-align:center;font-size:12px;opacity:.6;margin-top:30px}
+#rec .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff5252;margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+</style>
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Free &amp; private &middot; runs in your browser</div>
+    <h1>Birthday Surprise Maker</h1>
+    <p>Build a little interactive surprise for someone you love, then send it as a link. They unlock it with a secret PIN and open it one step at a time.</p>
+    <div class="steps"><span>🔒 PIN</span><span>🎁 Gift</span><span>🎈 Balloons</span><span>🎂 Cake</span><span>🎙 Voice</span><span>📸 Photos</span><span>💌 Letter</span><span>✨ Scratch card</span></div>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">1</span>Who is it for?</h2>
+    <div class="sub">Names appear on the surprise.</div>
+    <div class="two">
+      <div><label for="to">Their name</label><input id="to" type="text" maxlength="40" placeholder="e.g. Anika" autocomplete="off"></div>
+      <div><label for="from">Your name</label><input id="from" type="text" maxlength="40" placeholder="e.g. Rafi" autocomplete="off"></div>
+    </div>
+    <label for="wa">Your WhatsApp number (optional)</label>
+    <input id="wa" type="tel" maxlength="20" placeholder="Country code + number, digits only" autocomplete="off">
+    <div class="hint">Used only for the "Send a hug" button at the end, so your reply lands in your chat.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>Secret PIN</h2>
+    <div class="sub">4 to 12 letters or numbers. Tell them the PIN separately from the link.</div>
+    <input id="pin" type="text" maxlength="12" placeholder="e.g. 0412" autocomplete="off">
+    <div class="hint">When your browser supports it, the PIN also encrypts the surprise inside the link, so it cannot be read without it.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>Balloon messages</h2>
+    <div class="sub">She pops 4 balloons and each one reveals a message.</div>
+    <div class="bls" id="balloons">
+      <input type="text" class="bl" maxlength="100" value="You make every day brighter" aria-label="Balloon message 1">
+      <input type="text" class="bl" maxlength="100" value="You make life more beautiful" aria-label="Balloon message 2">
+      <input type="text" class="bl" maxlength="100" value="You make life feel special" aria-label="Balloon message 3">
+      <input type="text" class="bl" maxlength="100" value="I am so lucky to have you" aria-label="Balloon message 4">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span>Photos <small id="pcount" style="font:13px Jost;opacity:.7">0/6</small></h2>
+    <div class="sub">Up to 6. They become swipeable photo cards. Photos are shrunk in your browser and never uploaded anywhere.</div>
+    <div id="plist"></div>
+    <input id="pf" type="file" accept="image/*" multiple hidden>
+    <button class="btn ghost" id="padd" type="button">+ Add photos</button>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>Voice message <small style="font:13px Jost;opacity:.7">(optional)</small></h2>
+    <div class="sub">Record up to 15 seconds, or choose a short audio clip (under 2&nbsp;MB).</div>
+    <div class="row" id="vidle">
+      <button class="btn ghost" id="vrec" type="button">● Record</button>
+      <button class="btn ghost" id="vfile" type="button">Choose audio</button>
+      <input id="vf" type="file" accept="audio/*" hidden>
+    </div>
+    <div class="row" id="rec" hidden><span><i class="dot"></i><b id="rtime">0:00</b> recording…</span><button class="btn gold" id="vstop" type="button">■ Stop</button></div>
+    <div id="vready" hidden>
+      <audio id="vplay" controls style="width:100%;margin-top:6px"></audio>
+      <div class="row" style="margin-top:8px"><span class="hint" id="vinfo"></span><button class="btn ghost" id="vdel" type="button" style="padding:8px 14px">Remove</button></div>
+    </div>
+    <div class="hint" id="vmsg"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">6</span>Your letter</h2>
+    <div class="sub">It appears inside an envelope. Line breaks are kept.</div>
+    <textarea id="letter">Happy Birthday! 🎂
+
+Some people make the world a little softer just by being in it, and you are that person for me. Thank you for every laugh, every quiet moment, and every ordinary day you turn into something special.
+
+I hope this year brings you everything your heart is wishing for. Whatever comes, I will be right here, cheering for you.</textarea>
+    <label for="sign">Sign-off</label>
+    <input id="sign" type="text" maxlength="60" value="With all my love,">
+  </section>
+
+  <section class="card">
+    <h2><span class="num">7</span>Final touches</h2>
+    <div class="sub">The scratch card reveals one photo and a line of text. The last screen shows your closing message.</div>
+    <div class="two">
+      <div><label for="sp">Photo under the scratch card</label><select id="sp"></select></div>
+      <div><label for="surprise">Line on the scratch card</label><input id="surprise" type="text" maxlength="80" value="I love you more than words can say ♡"></div>
+    </div>
+    <label for="finalMsg">Closing message</label>
+    <textarea id="finalMsg" style="min-height:90px">I hope this little surprise brought a smile to your face. You deserve every happiness, today and always.</textarea>
+  </section>
+
+  <div class="bar">
+    <button class="btn ghost" id="bprev" type="button">▶ Preview</button>
+    <button class="btn gold" id="bmake" type="button">Create my link</button>
+  </div>
+  <div class="msg err" id="cmsg" hidden></div>
+
+  <section class="card" id="result" hidden>
+    <h2>Your surprise is ready ✨</h2>
+    <div class="sub">Send this link, then tell them the PIN separately.</div>
+    <textarea id="linkbox" readonly></textarea>
+    <div class="meter"><i id="meter"></i></div>
+    <div class="hint" id="linfo"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn gold" id="bcopy" type="button">Copy link</button>
+      <button class="btn ghost" id="bdl" type="button">Download as one file</button>
+    </div>
+    <div class="hint" id="rmsg" style="margin-top:10px"></div>
+    <details>
+      <summary>Many photos or a voice message? Use the file option</summary>
+      <p style="margin-top:8px;opacity:.85">A link has to carry everything inside it, so photos and voice make it very long. The file option packs the full-quality surprise into one small web page that you can host free and share with a short address:</p>
+      <ol>
+        <li>Press <b>Download as one file</b>.</li>
+        <li>Upload that file to a free host such as Netlify Drop or GitHub Pages.</li>
+        <li>Send the address you get. They enter the PIN, and everything inside opens.</li>
+      </ol>
+    </details>
+  </section>
+
+  <div class="foot">Made with ♡ &middot; Nothing you type here is sent to any server.</div>
+</div>
+</div>
+
+<!-- ============ VIEWER ============ -->
+<div id="viewer" hidden></div>
+
+<style>
+/* ---- viewer styles ---- */
+#viewer .vwrap{position:fixed;inset:0;overflow:hidden;z-index:90;background:radial-gradient(120% 80% at 50% 8%,#e8142f 0%,#b0001d 50%,#640010 100%);color:#fff3e6}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fh{position:absolute;bottom:-30px;color:rgba(255,190,210,.45);font-style:normal;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.vbar{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.12);z-index:70}
+.vbar i{display:block;height:100%;width:0;background:#f6c46b;transition:width .6s}
+.stage{position:relative;width:100%;max-width:460px;height:100%;margin:0 auto}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:56px 24px 40px;text-align:center;animation:sin .6s ease both;overflow:hidden}
+.screen.out{animation:sout .45s ease both;pointer-events:none}
+@keyframes sin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes sout{to{opacity:0;transform:translateY(-10px) scale(.98)}}
+.snd,.closeprev{position:absolute;top:12px;z-index:80;border:1px solid rgba(255,230,199,.4);background:rgba(0,0,0,.25);color:#ffe6c7;border-radius:999px;padding:6px 12px;cursor:pointer;font:500 13px 'Jost',sans-serif}
+.snd{right:12px}.closeprev{left:12px}
+.eyebrow{font-size:11px;letter-spacing:.28em;color:#ffd9a0;text-transform:uppercase;transition:opacity .6s}
+.big{font-family:'Great Vibes',cursive;font-size:50px;line-height:1.05;color:#ffe6c7;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.mid{font-family:'Great Vibes',cursive;font-size:38px;line-height:1.1;color:#ffe6c7;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.h2{font-size:24px;font-weight:600;color:#ffe6c7}
+.muted{opacity:.8;font-size:14px}.small{font-size:13px}
+#viewer .btn{border:0;cursor:pointer;font:600 13px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:14px 26px;border-radius:999px;transition:transform .15s;text-decoration:none;display:inline-block}
+#viewer .btn:active{transform:scale(.97)}
+#viewer .btn.gold{background:linear-gradient(#ffe9b8,#f6c46b);color:#7a0a1d;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#viewer .btn.ghost{background:rgba(255,255,255,.1);color:#ffe6c7;border:1px solid rgba(255,230,199,.5)}
+.cont{animation:sin .6s ease both;margin-top:6px}
+.pin{width:100%;max-width:300px;text-align:center;font:600 22px 'Jost',sans-serif;letter-spacing:.3em;padding:14px;border-radius:12px;border:2px solid #f6c46b;background:#fff4ea;color:#6e000f}
+.pin:focus{outline:none;box-shadow:0 0 0 4px rgba(246,196,107,.35)}
+.err{color:#ffd0d0;min-height:20px;font-size:14px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.giftwrap{position:relative;width:200px;height:200px;cursor:pointer;display:grid;place-items:center}
+.giftwrap.sm{width:150px;height:150px}
+.giftwrap .gift{width:100%;height:100%;position:relative;animation:bob 2.6s ease-in-out infinite}
+.gift .lid{transform-box:fill-box;transform-origin:center;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.gift.open .lid{transform:translate(10px,-34px) rotate(16deg)}
+.glow{position:absolute;inset:-20%;background:radial-gradient(circle,rgba(255,200,120,.85) 0,rgba(255,120,120,.35) 40%,transparent 68%);opacity:0;transition:opacity .6s;border-radius:50%}
+.giftwrap.on .glow{opacity:1}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.count{position:absolute;top:20px;font-size:12px;letter-spacing:.2em;opacity:.75}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin:6px 0}
+.bslot{width:130px;height:150px;display:grid;place-items:center}
+.balloon{width:86px;height:106px;border:0;cursor:pointer;border-radius:50% 50% 47% 47%/55% 55% 45% 45%;background:radial-gradient(circle at 32% 28%,var(--c1) 0,var(--c2) 55%,var(--c3) 100%);position:relative;animation:bob 3s ease-in-out infinite;box-shadow:inset -6px -8px 14px rgba(0,0,0,.15),0 10px 20px rgba(0,0,0,.2)}
+.balloon::after{content:'';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:6px solid transparent;border-bottom:10px solid var(--c3);border-top:0}
+.balloon::before{content:'';position:absolute;left:50%;top:100%;width:1px;height:34px;background:rgba(255,255,255,.55)}
+.bubble{width:126px;height:126px;border-radius:50%;border:2px solid #f6c46b;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.18);font:italic 500 14px/1.3 'Playfair Display',serif;color:#ffe6c7;animation:pophin .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pophin{from{transform:scale(.3);opacity:0}}
+.cakewrap{width:250px;cursor:pointer}
+.cake{width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3))}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .18s infinite alternate}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}
+.flame.out{opacity:0;transition:opacity .25s;animation:none}
+.smoke{opacity:0;fill:rgba(255,255,255,.55)}
+.smoke.go{animation:smk 1.8s ease-out}
+@keyframes smk{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-36px)}}
+.vcard{width:100%;max-width:330px;background:#fff6ee;color:#7a1030;border-radius:22px;padding:18px 18px 74px;position:relative;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.vlabel{font:italic 600 15px 'Playfair Display',serif}
+.vtxt{font-size:12.5px;opacity:.7;margin:4px 0 12px}
+.wave{display:flex;align-items:center;gap:3px;height:56px}
+.wave i{flex:1;background:#e8b9c3;border-radius:3px;transition:background .2s}
+.wave i.on{background:#d81b4a}
+.vtime{display:flex;justify-content:space-between;font-size:11px;opacity:.65;margin-top:4px}
+.pbtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:50px;height:50px;border-radius:50%;border:0;background:#d81b4a;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 8px 18px rgba(216,27,74,.45)}
+.stack{position:relative;width:240px;height:320px;margin:6px 0 12px}
+.pol{position:absolute;inset:0;background:#fff;border-radius:8px;padding:12px 12px 48px;box-shadow:0 14px 34px rgba(0,0,0,.35);touch-action:none;user-select:none;cursor:grab;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.pol img{width:100%;height:100%;object-fit:cover;border-radius:3px;pointer-events:none;display:block}
+.pol span{position:absolute;left:8px;right:8px;bottom:8px;font:28px 'Great Vibes',cursive;color:#a0102e;line-height:1.2}
+.env{position:relative;width:270px;height:178px;cursor:pointer;margin:8px 0;filter:drop-shadow(0 14px 20px rgba(0,0,0,.3))}
+.env>div{position:absolute}
+.env-back{inset:0;background:#e9cf9c;border-radius:6px}
+.env-sheet{left:14px;right:14px;top:14px;bottom:14px;background:#fff;border-radius:3px;transition:transform .8s .35s}
+.env-front{inset:0;background:#f4e1b6;border-radius:6px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env-flap{left:0;top:0;width:100%;height:106px;background:#ec4a74;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s,z-index 0s .3s;z-index:3;border-radius:6px 6px 0 0}
+.env-seal{left:50%;top:84px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:#ffd9a0;color:#c4163a;display:grid;place-items:center;font-size:18px;z-index:4;transition:opacity .3s}
+.env.open .env-flap{transform:rotateX(180deg);z-index:0}
+.env.open .env-seal{opacity:0}
+.env.open .env-sheet{transform:translateY(-56px)}
+.paper{width:100%;max-height:68vh;overflow:auto;background:#fffaf3;color:#8d1236;border-radius:6px;padding:26px 22px;box-shadow:0 18px 40px rgba(0,0,0,.35);text-align:left;border-top:10px solid #fff;animation:sin .7s both}
+.dear{font:400 40px 'Great Vibes',cursive;color:#c4163a;margin-bottom:6px}
+.paper p{font:600 19px/1.45 'Dancing Script',cursive;margin:0 0 12px;opacity:0;animation:fadeup .8s forwards}
+.sig{font:600 19px/1.4 'Dancing Script',cursive;margin-top:14px;opacity:0;animation:fadeup .8s forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scard{position:relative;width:270px;height:340px;border-radius:12px;border:6px solid #f6c46b;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#fff6e5}
+.scard .under{position:absolute;inset:0;display:grid}
+.scard .under img{width:100%;height:100%;object-fit:cover}
+.bigheart{display:grid;place-items:center;font-size:120px;color:#e0314f}
+.uline{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 12px;background:linear-gradient(transparent,rgba(80,0,15,.85));font:27px/1.15 'Great Vibes',cursive;color:#fff3e6}
+#foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.fmsg{max-width:330px;font:italic 500 16px/1.5 'Playfair Display',serif;opacity:.95}
+.collage{display:flex;justify-content:center;margin:2px 0}
+.collage img{width:92px;height:112px;object-fit:cover;border:5px solid #fff;border-bottom-width:16px;border-radius:3px;transform:rotate(var(--r));margin:0 -8px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.frow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.credit{font-size:12px;opacity:.65;margin-top:4px}
+@media(max-height:700px){.big{font-size:44px}.mid{font-size:32px}.giftwrap{width:160px;height:160px}.cakewrap{width:200px}.stack{width:210px;height:280px}.scard{width:230px;height:290px}.screen{gap:10px;padding-top:48px}}
+</style>
+<script id="payload">window.__ENC=null;</script>
+<script>
+(function(){
+'use strict';
+var SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var CAPS=['Happy Birthday','My favourite smile','Always you','Sweet little moments','Forever kind of love','Today is yours'];
+
+/* ---------- pack / unpack (compress + optional AES-GCM with the PIN) ---------- */
+var te=new TextEncoder(),td=new TextDecoder();
+function b64u(bytes){var s='',C=0x8000;for(var i=0;i<bytes.length;i+=C)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+C));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';var b=atob(str),o=new Uint8Array(b.length);for(var i=0;i<b.length;i++)o[i]=b.charCodeAt(i);return o}
+async function pipe(bytes,stream){var w=stream.writable.getWriter();w.write(bytes);w.close();return new Uint8Array(await new Response(stream.readable).arrayBuffer())}
+async function deflate(b){return window.CompressionStream?pipe(b,new CompressionStream('deflate-raw')):null}
+async function inflate(b){return pipe(b,new DecompressionStream('deflate-raw'))}
+var canCrypto=!!(window.crypto&&crypto.subtle);
+async function deriveKey(pin,salt){var km=await crypto.subtle.importKey('raw',te.encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function pack(P){
+  var useEnc=canCrypto, copy=Object.assign({},P); if(useEnc) delete copy.pin;
+  var json=te.encode(JSON.stringify(copy)), body=await deflate(json), flag=1;
+  if(!body){body=json;flag=0}
+  var plain=new Uint8Array(body.length+1);plain[0]=flag;plain.set(body,1);
+  if(!useEnc) return 'P'+b64u(plain);
+  var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  var key=await deriveKey(P.pin,salt);
+  var ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,plain));
+  var out=new Uint8Array(28+ct.length);out.set(salt,0);out.set(iv,16);out.set(ct,28);
+  return 'E'+b64u(out);
+}
+async function unpack(str,pin){
+  var t=str.charAt(0),raw=unb64u(str.slice(1)),plain;
+  if(t==='E'){
+    if(!canCrypto) throw new Error('secure');
+    try{var key=await deriveKey(pin,raw.slice(0,16));plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28)))}catch(e){return null}
+  }else if(t==='P'){plain=raw}else{throw new Error('bad')}
+  var body=plain.slice(1),json=plain[0]?await inflate(body):body,P=JSON.parse(td.decode(json));
+  if(t==='P'&&String(P.pin)!==pin) return null;
+  return P;
+}
+function safeUrl(s,kind){return typeof s==='string'&&s.indexOf('data:'+kind+'/')===0&&!/["'<>\s]/.test(s)?s:''}
+function clean(P){
+  var S=function(v,n){return typeof v==='string'?v.slice(0,n||4000):''};
+  var photos=(Array.isArray(P.photos)?P.photos:[]).slice(0,6).map(function(p){return {s:safeUrl(p&&p.s,'image'),c:S(p&&p.c,60)}}).filter(function(p){return p.s});
+  var sp=parseInt(P.sp,10);if(!(sp>=0&&sp<photos.length))sp=0;
+  return {to:S(P.to,60)||'you',from:S(P.from,60),pin:S(P.pin,12),
+    balloons:(Array.isArray(P.balloons)?P.balloons:[]).slice(0,4).map(function(x){return S(x,120)}).filter(Boolean),
+    photos:photos,voice:safeUrl(P.voice,'audio'),vd:Math.min(Math.max(+P.vd||15,1),60),
+    letter:S(P.letter),sign:S(P.sign,60),surprise:S(P.surprise,80),sp:sp,finalMsg:S(P.finalMsg),wa:S(P.wa,20).replace(/\D/g,'')};
+}
+
+/* ---------- images ---------- */
+function loadImg(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
+async function scaleImg(src,max,q){
+  var img=await loadImg(src),r=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+  var c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*r));c.height=Math.max(1,Math.round(img.naturalHeight*r));
+  var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',q);
+}
+function fileToURL(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(f)})}
+
+/* ================= CREATOR ================= */
+var st={photos:[],voice:null,rec:null};
+function renderPhotos(){
+  var list=$('#plist'),oldSel=$('#sp').value;list.innerHTML='';
+  st.photos.forEach(function(p,i){
+    var row=document.createElement('div');row.className='prow';
+    row.innerHTML='<img alt="" src="'+p.src+'"><input type="text" maxlength="40" placeholder="'+esc(CAPS[i])+'" value="'+esc(p.cap)+'" aria-label="Caption for photo '+(i+1)+'"><button class="x" type="button" aria-label="Remove photo">✕</button>';
+    row.querySelector('input').oninput=function(e){p.cap=e.target.value};
+    row.querySelector('.x').onclick=function(){st.photos.splice(i,1);renderPhotos()};
+    list.appendChild(row);
+  });
+  $('#padd').hidden=st.photos.length>=6;$('#pcount').textContent=st.photos.length+'/6';
+  var sel=$('#sp');
+  sel.innerHTML=st.photos.length?st.photos.map(function(_,i){return '<option value="'+i+'">Photo '+(i+1)+'</option>'}).join(''):'<option value="0">No photos (text only)</option>';
+  if(oldSel&&+oldSel<st.photos.length)sel.value=oldSel;
+}
+function cmsg(t){var m=$('#cmsg');if(t){m.textContent=t;m.hidden=false;m.scrollIntoView({block:'center',behavior:'smooth'})}else m.hidden=true}
+function fmt(t){t=Math.round(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+
+function setVoice(v){
+  st.voice=v;$('#vidle').hidden=!!v;$('#vready').hidden=!v;
+  if(v){$('#vplay').src=v.src;$('#vinfo').textContent='About '+fmt(v.dur)+' · '+Math.round(v.src.length*0.75/1024)+' KB'}
+}
+async function startRec(){
+  $('#vmsg').textContent='';
+  try{
+    var stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    var mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].filter(function(m){return window.MediaRecorder&&MediaRecorder.isTypeSupported(m)})[0];
+    var rec=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:24000}:{}),chunks=[],t0=Date.now(),tick,auto;
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+    rec.onstop=async function(){
+      clearInterval(tick);clearTimeout(auto);stream.getTracks().forEach(function(t){t.stop()});
+      $('#rec').hidden=true;
+      var blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});
+      setVoice({src:await fileToURL(blob),dur:Math.min(15,(Date.now()-t0)/1000)});
+    };
+    rec.start();st.rec=rec;$('#vidle').hidden=true;$('#rec').hidden=false;$('#rtime').textContent='0:00';
+    tick=setInterval(function(){$('#rtime').textContent=fmt((Date.now()-t0)/1000)},250);
+    auto=setTimeout(function(){if(rec.state==='recording')rec.stop()},15000);
+  }catch(e){
+    $('#vmsg').textContent='Recording is not available here (the browser blocked the microphone). Use "Choose audio" instead, or open this page from its own web address.';
+  }
+}
+async function pickAudio(f){
+  if(!f)return;$('#vmsg').textContent='';
+  if(f.size>2*1024*1024){$('#vmsg').textContent='That clip is over 2 MB. Please pick a shorter one (about 15 to 30 seconds).';return}
+  var src=await fileToURL(f),dur=15;
+  try{dur=await new Promise(function(res){var a=new Audio();a.preload='metadata';a.onloadedmetadata=function(){res(isFinite(a.duration)?a.duration:15)};a.onerror=function(){res(15)};a.src=src;setTimeout(function(){res(15)},2500)})}catch(e){}
+  setVoice({src:src,dur:dur});
+}
+
+async function gather(level){
+  var to=$('#to').value.trim(),pin=$('#pin').value.trim();
+  if(!to){cmsg('Please enter their name.');$('#to').focus();return null}
+  if(pin.length<4){cmsg('Please choose a PIN with at least 4 characters.');$('#pin').focus();return null}
+  cmsg('');
+  var q=level==='link'?[320,.5]:[760,.78],photos=[];
+  for(var i=0;i<st.photos.length;i++){photos.push({s:await scaleImg(st.photos[i].src,q[0],q[1]),c:(st.photos[i].cap||CAPS[i]).trim()})}
+  var v=st.voice,voice='',vd=15;
+  if(v&&(level!=='link'||v.src.length<=25000)){voice=v.src;vd=v.dur}
+  return {to:to,from:$('#from').value.trim(),pin:pin,
+    balloons:[].map.call(document.querySelectorAll('.bl'),function(i){return i.value.trim()}).filter(Boolean),
+    photos:photos,voice:voice,vd:vd,letter:$('#letter').value.trim(),sign:$('#sign').value.trim(),
+    surprise:$('#surprise').value.trim(),sp:+$('#sp').value||0,finalMsg:$('#finalMsg').value.trim(),wa:$('#wa').value.replace(/\D/g,'')};
+}
+var lastFile=null;
+function slug(s){return (s||'you').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'you'}
+
+function initCreator(){
+  $('#padd').onclick=function(){$('#pf').click()};
+  $('#pf').onchange=async function(e){
+    var files=[].slice.call(e.target.files).slice(0,6-st.photos.length);e.target.value='';
+    for(var i=0;i<files.length;i++){try{st.photos.push({src:await scaleImg(await fileToURL(files[i]),900,.82),cap:''})}catch(err){cmsg('One of those files could not be read as an image.')}}
+    renderPhotos();
+  };
+  $('#vrec').onclick=startRec;
+  $('#vstop').onclick=function(){if(st.rec&&st.rec.state==='recording')st.rec.stop()};
+  $('#vfile').onclick=function(){$('#vf').click()};
+  $('#vf').onchange=function(e){var f=e.target.files[0];e.target.value='';pickAudio(f)};
+  $('#vdel').onclick=function(){setVoice(null);$('#vplay').removeAttribute('src')};
+  $('#bprev').onclick=async function(){
+    var b=this;b.disabled=true;try{var P=await gather('full');if(P)startViewer({P:clean(P),preview:true})}finally{b.disabled=false}
+  };
+  $('#bmake').onclick=async function(){
+    var b=this;b.disabled=true;b.textContent='Creating…';
+    try{
+      var P=await gather('link');if(!P)return;
+      var enc=await pack(P),base=location.href.split('#')[0],url=base+'#s='+enc;
+      $('#linkbox').value=url;$('#result').hidden=false;
+      var n=url.length;$('#meter').style.width=Math.min(100,n/60000*100)+'%';
+      $('#meter').style.background=n<8000?'#7be0a0':n<30000?'#ffd166':'#ff7b7b';
+      var inc=[];inc.push('text');if(P.photos.length)inc.push(P.photos.length+' small photo'+(P.photos.length>1?'s':''));
+      if(P.voice)inc.push('voice');
+      var skipped=(st.voice&&!P.voice)?' The voice message is too big for a link, so it is only in the file option.':'';
+      $('#linfo').textContent='Link length: '+n.toLocaleString()+' characters. Includes '+inc.join(', ')+'.'+(n>8000?' Long links can break in some chat apps, so the file option is safer for this one.':'')+skipped;
+      $('#rmsg').textContent='This link opens the surprise once this page is hosted at your own web address.';
+      lastFile=null;
+      $('#result').scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(e){cmsg('Something went wrong while creating the link. Try fewer or smaller photos.')}
+    finally{b.disabled=false;b.textContent='Create my link'}
+  };
+  $('#bcopy').onclick=async function(){
+    var t=$('#linkbox').value,ok=false;
+    try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+    if(!ok){$('#linkbox').select();try{ok=document.execCommand('copy')}catch(e){}}
+    $('#rmsg').textContent=ok?'Link copied ✓':'Select the text above and copy it manually.';
+  };
+  $('#bdl').onclick=async function(){
+    var b=this;b.disabled=true;
+    try{
+      var P=await gather('full');if(!P)return;
+      var enc=await pack(P);
+      var html=SRC.replace('window.__ENC'+'=null;',function(){return 'window.__ENC='+JSON.stringify(enc)+';'}).replace(/<title>[^<]*<\/title>/,'<title>A little surprise for you ♡</title>');
+      var blob=new Blob([html],{type:'text/html'}),a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download='surprise-for-'+slug(P.to)+'.html';document.body.appendChild(a);a.click();a.remove();
+      $('#rmsg').textContent='File created ('+Math.round(html.length/1024)+' KB). If nothing downloaded, open this page in your normal browser and try again.';
+    }catch(e){$('#rmsg').textContent='Could not build the file. Try fewer photos.'}
+    finally{b.disabled=false}
+  };
+  renderPhotos();
+}
+
+/* ================= VIEWER ================= */
+var V={P:null,steps:[],i:0,preview:false,hearts:0,audio:null,muted:false};
+var AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,d,type,v){var a=ac();if(!a||V.muted)return;var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+var sfx={
+  pop:function(){var a=ac();if(!a||V.muted)return;var n=a.sampleRate*.12,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);var s=a.createBufferSource(),g=a.createGain();g.gain.value=.5;s.buffer=b;s.connect(g);g.connect(a.destination);s.start()},
+  chime:function(){[784,1047,1319,1568].forEach(function(f,i){tone(f,i*.08,.7,'sine',.09)})},
+  tap:function(){tone(660,0,.12,'triangle',.08)},
+  hb:function(){
+    var N={C:261.63,D:293.66,E:329.63,F:349.23,G:392,A:440,B:466.16,H:523.25},beat=.42,t=0;
+    var m=[['C',.75],['C',.25],['D',1],['C',1],['F',1],['E',2],['C',.75],['C',.25],['D',1],['C',1],['G',1],['F',2],['C',.75],['C',.25],['H',1],['A',1],['F',1],['E',1],['D',1],['B',.75],['B',.25],['A',1],['F',1],['G',1],['F',2]];
+    m.forEach(function(n){tone(N[n[0]],t*beat,Math.max(.35,n[1]*beat*1.4),'triangle',.11);tone(N[n[0]]*2,t*beat,.3,'sine',.03);t+=n[1]});
+  }
+};
+
+/* confetti */
+var CF={c:null,x:null,p:[],run:false};
+function cfSize(){if(!CF.c)return;CF.c.width=innerWidth;CF.c.height=innerHeight}
+function burst(x,y,n,power){
+  var cols=['#ffd166','#ff6f91','#fff3e6','#ff9db8','#f6c46b','#ffffff'];
+  for(var i=0;i<(n||60);i++){var a=Math.random()*Math.PI*2,sp=(3+Math.random()*7)*(power||1);CF.p.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-4,r:3+Math.random()*4,c:cols[i%cols.length],rot:Math.random()*6,vr:(Math.random()-.5)*.4,life:1,h:Math.random()<.3})}
+  if(!CF.run)cfLoop();
+}
+function rain(ms){var end=Date.now()+ms,iv=setInterval(function(){if(Date.now()>end||!CF.c){clearInterval(iv);return}for(var i=0;i<3;i++){burst(Math.random()*innerWidth,-10,1,.2);var p=CF.p[CF.p.length-1];p.vx=(Math.random()-.5)*2;p.vy=1+Math.random()*2}},90)}
+function cfLoop(){
+  if(!CF.c)return;CF.run=true;var x=CF.x;x.clearRect(0,0,CF.c.width,CF.c.height);
+  CF.p=CF.p.filter(function(p){p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=.007;return p.life>0&&p.y<CF.c.height+20});
+  CF.p.forEach(function(p){x.save();x.globalAlpha=Math.min(1,p.life*2);x.translate(p.x,p.y);x.rotate(p.rot);x.fillStyle=p.c;if(p.h){x.font=(p.r*3.2)+'px serif';x.fillText('♥',0,0)}else x.fillRect(-p.r,-p.r/2,p.r*2,p.r)
+    ;x.restore()});
+  if(CF.p.length)requestAnimationFrame(cfLoop);else CF.run=false;
+}
+function centerOf(el){var r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+
+function stopViewer(){
+  clearInterval(V.hearts);if(V.audio){try{V.audio.pause()}catch(e){}V.audio=null}
+  CF.p=[];CF.c=null;$('#viewer').hidden=true;$('#viewer').innerHTML='';$('#app').hidden=false;
+  window.removeEventListener('resize',cfSize);
+}
+function startViewer(o){
+  V.P=o.P||null;V.enc=o.enc||null;V.preview=!!o.preview;V.i=0;V.steps=[];V.muted=false;
+  $('#app').hidden=true;var root=$('#viewer');root.hidden=false;
+  root.innerHTML='<div class="vwrap"><canvas id="cf"></canvas><div class="hearts" id="hearts"></div><div class="vbar"><i id="vprog"></i></div><div class="stage" id="stage"></div><button class="snd" id="snd" aria-label="Sound on or off">🔊</button>'+(V.preview?'<button class="closeprev" id="closeprev">✕ Close preview</button>':'')+'</div>';
+  CF.c=$('#cf');CF.x=CF.c.getContext('2d');cfSize();window.addEventListener('resize',cfSize);
+  $('#snd').onclick=function(){V.muted=!V.muted;this.textContent=V.muted?'🔇':'🔊'};
+  if(V.preview)$('#closeprev').onclick=stopViewer;
+  clearInterval(V.hearts);
+  V.hearts=setInterval(function(){
+    var h=document.createElement('i');h.className='fh';h.textContent='♥';
+    h.style.cssText='left:'+Math.random()*100+'%;font-size:'+(10+Math.random()*18)+'px;animation-duration:'+(7+Math.random()*7)+'s';
+    var c=$('#hearts');if(!c){return}c.appendChild(h);setTimeout(function(){h.remove()},15000);
+  },900);
+  lockScreen();
+}
+function newScreen(){
+  var st=$('#stage');[].forEach.call(st.querySelectorAll('.screen:not(.out)'),function(o){o.classList.add('out');setTimeout(function(){o.remove()},500)});
+  var s=document.createElement('div');s.className='screen';st.appendChild(s);return s;
+}
+function go(i){
+  if(V.audio){try{V.audio.pause()}catch(e){}V.audio=null}
+  V.i=i;var s=newScreen();$('#vprog').style.width=(V.steps.length>1?i/(V.steps.length-1)*100:100)+'%';
+  V.steps[i](s);
+}
+function next(){go(Math.min(V.i+1,V.steps.length-1))}
+function cont(s,label,fn){
+  var b=document.createElement('button');b.className='btn ghost cont';b.textContent=label||'Continue';
+  b.onclick=function(){sfx.tap();(fn||next)()};s.appendChild(b);return b;
+}
+function lockScreen(){
+  var s=newScreen();
+  s.innerHTML='<div class="eyebrow">A birthday surprise is waiting</div><div class="big">For you <span style="font-size:.7em">♡</span></div><p class="muted">Enter the PIN your friend gave you to open it</p><input id="vpin" class="pin" type="text" autocomplete="off" autocapitalize="off" maxlength="16" placeholder="PIN" aria-label="PIN"><button class="btn gold" id="unlock">Unlock</button><p class="err" id="verr"></p>';
+  var inp=$('#vpin',s),err=$('#verr',s),btn=$('#unlock',s),busy=false;
+  async function tryUnlock(){
+    if(busy)return;var pin=inp.value.trim();
+    if(!pin){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');return}
+    busy=true;btn.disabled=true;err.textContent='';ac();
+    try{
+      var P=V.preview?(pin===V.P.pin?V.P:null):await unpack(V.enc,pin);
+      if(!P){err.textContent='That PIN is not right. Try again ♡';inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');return}
+      V.P=V.preview?P:clean(P);buildSteps();sfx.chime();go(0);
+    }catch(e){err.textContent=e&&e.message==='secure'?'This surprise needs a secure (https) address to open.':'This link looks damaged. Please ask for it again.'}
+    finally{busy=false;btn.disabled=false}
+  }
+  btn.onclick=tryUnlock;inp.onkeydown=function(e){if(e.key==='Enter')tryUnlock()};setTimeout(function(){inp.focus({preventScroll:true})},600);
+}
+
+/* ---- SVG pieces ---- */
+function giftSVG(id){return '<svg viewBox="0 0 120 120" class="gift" aria-hidden="true"><defs><linearGradient id="gb'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc9da"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><ellipse cx="60" cy="108" rx="48" ry="8" fill="rgba(0,0,0,.25)"/><rect x="22" y="56" width="76" height="50" rx="5" fill="url(#gb'+id+')"/><rect x="54" y="56" width="12" height="50" fill="#f6c46b"/><g class="lid"><rect x="16" y="40" width="88" height="20" rx="5" fill="#ffd6e3"/><rect x="54" y="40" width="12" height="20" fill="#f6c46b"/><path d="M60 40C40 12 20 30 44 40Z" fill="#f6c46b"/><path d="M60 40C80 12 100 30 76 40Z" fill="#f6c46b"/><circle cx="60" cy="38" r="6" fill="#e3a63d"/></g></svg>'}
+function cakeSVG(){
+  var sc=function(y,x0,x1){var s='';for(var x=x0+7;x<x1;x+=14)s+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="#ffb3c8"/>';return s};
+  return '<svg viewBox="0 0 220 230" class="cake" aria-hidden="true"><defs><linearGradient id="k1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b2a2a"/><stop offset="1" stop-color="#6b1414"/></linearGradient><linearGradient id="k2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b13434"/><stop offset="1" stop-color="#7d1a1a"/></linearGradient></defs><ellipse cx="110" cy="206" rx="96" ry="12" fill="#f6c46b"/><rect x="26" y="160" width="168" height="44" rx="10" fill="url(#k1)"/>'+sc(160,26,194)+'<rect x="46" y="116" width="128" height="46" rx="10" fill="url(#k2)"/>'+sc(116,46,174)+'<rect x="66" y="78" width="88" height="40" rx="10" fill="url(#k1)"/>'+sc(78,66,154)+'<circle cx="84" cy="70" r="6" fill="#e0314f"/><circle cx="136" cy="70" r="6" fill="#e0314f"/><g fill="#ffe6c7"><circle cx="60" cy="184" r="2"/><circle cx="92" cy="190" r="2"/><circle cx="130" cy="182" r="2"/><circle cx="165" cy="190" r="2"/><circle cx="76" cy="140" r="2"/><circle cx="116" cy="146" r="2"/><circle cx="152" cy="138" r="2"/></g><rect x="105" y="38" width="10" height="38" rx="2" fill="#fff3e6"/><path d="M105 48l10-4M105 58l10-4M105 68l10-4" stroke="#ff9db8" stroke-width="3"/><g class="flame" id="flame"><ellipse cx="110" cy="26" rx="7" ry="13" fill="#ffb300"/><ellipse cx="110" cy="30" rx="3.6" ry="7.5" fill="#fff59d"/></g><g class="smoke" id="smoke"><circle cx="110" cy="30" r="3"/><circle cx="106" cy="24" r="3"/><circle cx="114" cy="18" r="3"/></g></svg>';
+}
+
+/* ---- steps ---- */
+function buildSteps(){
+  var P=V.P;V.steps=[stepGift];
+  if(P.balloons.length)V.steps.push(stepBalloons);
+  V.steps.push(stepCake);
+  if(P.voice)V.steps.push(stepVoice);
+  if(P.photos.length)V.steps.push(stepGallery);
+  if(P.letter)V.steps.push(stepLetter);
+  V.steps.push(stepScratch,stepFinal);
+}
+function stepGift(s){
+  var P=V.P;
+  s.innerHTML='<div class="eyebrow" id="geye" style="opacity:0">A little surprise for you</div><div class="mid" id="gt">This one\'s just for you ♡</div><div class="giftwrap" id="gw"><div class="glow"></div>'+giftSVG('a')+'</div><p class="muted small" id="gh">Tap the gift to open it</p>';
+  var gw=$('#gw',s),done=false;
+  gw.onclick=function(){
+    if(done)return;done=true;$('.gift',gw).classList.add('open');gw.classList.add('on');sfx.chime();
+    var c=centerOf(gw);burst(c[0],c[1],70);$('#gh',s).remove();
+    setTimeout(function(){$('#geye',s).style.opacity=1;$('#gt',s).innerHTML='Happy Birthday,<br>'+esc(P.to)+' ♡';cont(s)},900);
+  };
+}
+function stepBalloons(s){
+  var P=V.P,msgs=P.balloons,popped=0;
+  s.innerHTML='<div class="count" id="cnt">0 / '+msgs.length+'</div><h2 class="serif h2">Pop all '+msgs.length+' balloon'+(msgs.length>1?'s':'')+'</h2><div class="bgrid" id="bg"></div><p class="muted small" id="bh">Choose a balloon and pop it ♡</p>';
+  var cols=[['#ffd9e4','#ff7aa2','#d81b60'],['#ffffff','#ffd0dd','#f48fb1'],['#ffe3c2','#ff8a65','#e64a19'],['#f8c6d8','#f06292','#ad1457']];
+  msgs.forEach(function(m,i){
+    var slot=document.createElement('div'),c=cols[i%4];slot.className='bslot';
+    slot.innerHTML='<button class="balloon" aria-label="Pop balloon '+(i+1)+'" style="--c1:'+c[0]+';--c2:'+c[1]+';--c3:'+c[2]+';animation-delay:'+(i*.45)+'s"></button>';
+    $('#bg',s).appendChild(slot);
+    $('button',slot).onclick=function(){
+      var p=centerOf(this);burst(p[0],p[1],34,.8);sfx.pop();popped++;
+      slot.innerHTML='<div class="bubble"><span>'+esc(m)+'</span></div>';$('#cnt',s).textContent=popped+' / '+msgs.length;
+      if(popped===msgs.length){$('#bh',s).remove();setTimeout(function(){cont(s)},500)}
+    };
+  });
+}
+function stepCake(s){
+  var P=V.P,blown=false;
+  s.innerHTML='<div class="mid" id="ct">Blow the candle,<br>'+esc(P.to)+' ♡</div><div class="cakewrap" id="cw">'+cakeSVG()+'</div><p class="muted small" id="ch">Tap the candle to blow it out</p>';
+  var cw=$('#cw',s);
+  cw.onclick=function(){
+    if(blown)return;blown=true;$('#flame',s).classList.add('out');$('#smoke',s).classList.add('go');
+    var c=centerOf(cw);burst(c[0],c[1]-40,90,1.1);sfx.hb();$('#ch',s).remove();
+    $('#ct',s).innerHTML='Make a wish,<br>'+esc(P.to)+' ♡';setTimeout(function(){cont(s)},1200);
+  };
+}
+function stepVoice(s){
+  var P=V.P,bars='';for(var i=0;i<38;i++){bars+='<i style="height:'+(14+Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*34)+'px"></i>'}
+  s.innerHTML='<div class="mid">because some feelings<br>sound better ♡</div><div class="vcard"><div class="vlabel">A voice just for you ♡</div><div class="vtxt">Some things are hard to put into words, so I recorded this'+(P.from?', '+esc(P.from)+'':'')+'.</div><div class="wave" id="wave">'+bars+'</div><div class="vtime"><span id="vt0">0:00</span><span>'+fmt(P.vd)+'</span></div><button class="pbtn" id="vpb" aria-label="Play or pause">❚❚</button></div>';
+  var a=new Audio(P.voice);V.audio=a;var pb=$('#vpb',s),bs=[].slice.call(s.querySelectorAll('.wave i'));
+  function paint(){var t=a.currentTime,f=Math.min(1,t/P.vd);bs.forEach(function(b,i){b.classList.toggle('on',i/bs.length<f)});$('#vt0',s).textContent=fmt(t)}
+  a.ontimeupdate=paint;a.onended=function(){pb.textContent='▶'};
+  pb.onclick=function(){if(a.paused){a.play().then(function(){pb.textContent='❚❚'}).catch(function(){})}else{a.pause();pb.textContent='▶'}};
+  pb.textContent='▶';try{a.play().then(function(){pb.textContent='❚❚'}).catch(function(){})}catch(e){}
+  cont(s,'Tap to continue');
+}
+function stepGallery(s){
+  var P=V.P,order=P.photos.map(function(_,i){return i});
+  s.innerHTML='<div class="mid">Some Sweet Moments</div><p class="muted small">Swipe the cards</p><div class="stack" id="stk"></div>';
+  var stk=$('#stk',s),drag=null;
+  function layout(){
+    stk.innerHTML='';
+    order.slice().reverse().forEach(function(idx){
+      var pos=order.indexOf(idx),p=P.photos[idx],d=document.createElement('div');d.className='pol';
+      d.innerHTML='<img alt="" src="'+p.s+'"><span>'+esc(p.c)+'</span>';
+      d.style.zIndex=10-pos;d.style.opacity=pos>3?0:1;
+      d.style.transform='translate('+(pos*0)+'px,'+(pos*8)+'px) rotate('+((pos%2?1:-1)*pos*2.6)+'deg) scale('+(1-pos*.04)+')';
+      if(pos===0)attach(d);stk.appendChild(d);
+    });
+  }
+  function attach(d){
+    d.onpointerdown=function(e){drag={x:e.clientX,y:e.clientY,t:Date.now()};d.setPointerCapture(e.pointerId);d.style.transition='none'};
+    d.onpointermove=function(e){if(!drag)return;var dx=e.clientX-drag.x;d.style.transform='translate('+dx+'px,'+((e.clientY-drag.y)*.3)+'px) rotate('+dx*.06+'deg)'};
+    d.onpointerup=function(e){
+      if(!drag)return;var dx=e.clientX-drag.x,tap=Math.abs(dx)<6&&Math.abs(e.clientY-drag.y)<6;drag=null;d.style.transition='';
+      if(order.length<2){d.style.transform='';return}
+      if(Math.abs(dx)>70||tap){var dir=(tap?1:Math.sign(dx))*420;d.style.transform='translate('+dir+'px,40px) rotate('+dir*.1+'deg)';d.style.opacity=0;sfx.tap();setTimeout(function(){order.push(order.shift());layout()},330)}
+      else layout();
+    };
+  }
+  layout();setTimeout(function(){cont(s)},600);
+}
+function stepLetter(s){
+  var P=V.P;
+  s.innerHTML='<div class="eyebrow">A message from</div><div class="mid">My Heart</div><div class="env" id="env"><div class="env-back"></div><div class="env-sheet"></div><div class="env-front"></div><div class="env-flap"></div><div class="env-seal">♥</div></div><p class="muted small" id="eh">Tap the envelope</p>';
+  var env=$('#env',s),done=false;
+  env.onclick=function(){
+    if(done)return;done=true;env.classList.add('open');sfx.chime();$('#eh',s).remove();
+    setTimeout(function(){
+      s.innerHTML='<div class="paper" id="pp"><div class="dear">Dear '+esc(P.to)+',</div>'+P.letter.split(/\n+/).map(function(l,i){return '<p style="animation-delay:'+(.3+i*.6)+'s">'+esc(l)+'</p>'}).join('')+'<div class="sig" style="animation-delay:'+(.5+P.letter.split(/\n+/).length*.6)+'s">'+(P.sign?esc(P.sign)+'<br>':'')+'<b>'+esc(P.from)+'</b> <span style="color:#e0314f">♥</span></div></div>';
+      cont(s);burst(innerWidth/2,innerHeight*.4,30,.6);
+    },1500);
+  };
+}
+function stepScratch(s){
+  var P=V.P,photo=P.photos[P.sp];
+  s.innerHTML='<div class="mid" id="st">One Last Thing…</div><div class="giftwrap sm" id="gw"><div class="glow"></div>'+giftSVG('b')+'</div><p class="muted small" id="sh">Tap the gift</p>';
+  var gw=$('#gw',s),done=false;
+  gw.onclick=function(){
+    if(done)return;done=true;$('.gift',gw).classList.add('open');gw.classList.add('on');sfx.chime();
+    setTimeout(function(){
+      s.innerHTML='<div class="mid">Scratch to reveal<br>your surprise</div><div class="scard" id="sc"><div class="under">'+(photo?'<img alt="" src="'+photo.s+'">':'<div class="bigheart">♥</div>')+'<div class="uline">'+esc(P.surprise||'Happy Birthday ♡')+'</div></div><canvas id="foil"></canvas></div><p class="muted small" id="sch">Use your finger or mouse</p>';
+      var card=$('#sc',s),cv=$('#foil',s);cv.width=card.clientWidth;cv.height=card.clientHeight;
+      var x=cv.getContext('2d'),g=x.createLinearGradient(0,0,cv.width,cv.height);
+      g.addColorStop(0,'#f8e2a0');g.addColorStop(.35,'#e6b44f');g.addColorStop(.65,'#f6d98a');g.addColorStop(1,'#d9a13a');
+      x.fillStyle=g;x.fillRect(0,0,cv.width,cv.height);
+      x.fillStyle='rgba(255,255,255,.35)';for(var i=0;i<90;i++){x.fillRect(Math.random()*cv.width,Math.random()*cv.height,2,2)}
+      x.fillStyle='rgba(122,10,29,.75)';x.textAlign='center';x.font='34px "Great Vibes",cursive';x.fillText('Scratch here ♡',cv.width/2,cv.height/2);
+      x.globalCompositeOperation='destination-out';
+      var down=false,moves=0,revealed=false,last=null;
+      function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+      function dot(e){
+        var p=pt(e);x.lineWidth=46;x.lineCap='round';x.beginPath();if(last){x.moveTo(last[0],last[1])}else x.moveTo(p[0]-.1,p[1]);x.lineTo(p[0],p[1]);x.stroke();last=p;
+        if(++moves%10===0&&!revealed)check();
+      }
+      function check(){
+        var d=x.getImageData(0,0,cv.width,cv.height).data,n=0,t=0;
+        for(var i=3;i<d.length;i+=4*37){t++;if(d[i]===0)n++}
+        if(n/t>.42){revealed=true;cv.style.transition='opacity .8s';cv.style.opacity=0;cv.style.pointerEvents='none';sfx.chime();var c=centerOf(card);burst(c[0],c[1],110,1.2);$('#sch',s).remove();setTimeout(function(){cont(s)},900)}
+      }
+      cv.onpointerdown=function(e){down=true;last=null;cv.setPointerCapture(e.pointerId);dot(e)};
+      cv.onpointermove=function(e){if(down)dot(e)};
+      cv.onpointerup=cv.onpointercancel=function(){down=false;last=null;if(!revealed)check()};
+    },1000);
+  };
+}
+function stepFinal(s){
+  var P=V.P,cl=P.photos.slice(0,3).map(function(p,i){return '<img alt="" src="'+p.s+'" style="--r:'+[-7,4,-3][i]+'deg">'}).join('');
+  var msg=encodeURIComponent('🤗 Thank you for the surprise'+(P.from?', '+P.from:'')+'! I loved it ♡');
+  s.innerHTML='<div class="eyebrow">Once again</div><div class="big">Happy Birthday,<br>'+esc(P.to)+' ♡</div>'+(P.finalMsg?'<p class="fmsg">'+esc(P.finalMsg)+'</p>':'')+(cl?'<div class="collage">'+cl+'</div>':'')+'<div class="frow"><button class="btn ghost" id="rp">↻ Replay</button><a class="btn gold" id="hug" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+(P.wa||'')+'?text='+msg+'">Send a hug 🤗</a></div>'+(P.from?'<div class="credit">Made with ♡ by '+esc(P.from)+'</div>':'');
+  $('#rp',s).onclick=function(){go(0)};
+  var c=centerOf(s);burst(c[0],c[1]*.7,120,1.3);rain(3500);sfx.chime();
+}
+
+/* ================= BOOT ================= */
+function boot(){
+  initCreator();
+  var enc=window.__ENC||(/^#s=/.test(location.hash)?location.hash.slice(3):null);
+  if(enc)startViewer({enc:enc});
+}
+boot();
+window.addEventListener('hashchange',function(){if(/^#s=/.test(location.hash))startViewer({enc:location.hash.slice(3)})});
+})();
+</script>
+
+
+</body>
+</html>
